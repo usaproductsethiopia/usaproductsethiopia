@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="icon" type="image/jpeg" href="/favicon.jpg">
-<link rel="shortcut icon" href="/favicon.jpg">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+  <link rel="shortcut icon" href="/favicon.jpg" />
   <title>USA Products Ethiopia — Authentic Haircare, Minoxidil USA, Supplements &amp; Cosmetics in Addis Ababa</title>
   <meta name="description" content="Minoxidil Ethiopia - USA Products Ethiopia in Bole, Addis Ababa, sheger bldg 1st floor no 190 (Bole Sub-City &amp; Bole Medhanialem / Atlas dispatch). Shop authentic haircare, Minoxidil USA, usa supplements, and cosmetics with fast Addis Ababa delivery and nationwide shipping across Ethiopia." />
   <link id="dynamic-canonical" rel="canonical" href="https://www.usaproductsethiopia.com/" />
@@ -443,7 +443,7 @@
         <button
           id="close-modal-btn"
           type="button"
-          onclick="closeProductModal()"
+          onclick="closeProductModal(true)"
           aria-label="Close product details"
           class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition shrink-0 cursor-pointer"
         >
@@ -549,7 +549,8 @@
 
     function getSiteOriginAndPath() {
       if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        return window.location.origin + window.location.pathname;
+        const cleanPath = window.location.pathname.replace(/\/index\.html$/i, "/");
+        return window.location.origin + (cleanPath || "/");
       }
       return STORE_INFO.website;
     }
@@ -1104,10 +1105,10 @@
       {
         slug: "smart-cordless-menstrual-heating-pad",
         title: "Smart Cordless Menstrual Heating Pad",
-        priceETB: 0,
-        priceLabel: "Price on inquiry",
+        priceETB: 3000,
+        priceLabel: "3,000 ETB",
         category: "Cosmetics",
-        image: "images/smart-cordless-menstrual-heating-pad.jpg",
+        image: "images/smart-cordless-menstrual-heating-pad.jpg.jpg",
         specs: [
           "Product: Smart Cordless Menstrual Heating Pad",
           "Category: Cosmetics",
@@ -1118,10 +1119,10 @@
       {
         slug: "silicone-nose-lifter-shaping-clip",
         title: "Silicone Nose Lifter Shaping Clip",
-        priceETB: 0,
-        priceLabel: "Price on inquiry",
+        priceETB: 2000,
+        priceLabel: "2,000 ETB",
         category: "Cosmetics",
-        image: "images/silicone-nose-lifter-shaping-clip.jpg",
+        image: "images/silicone-nose-lifter-shaping-clip.jpg.jpg",
         specs: [
           "Product: Silicone Nose Lifter Shaping Clip",
           "Category: Cosmetics",
@@ -1590,6 +1591,7 @@
               "url": productUrl,
               "priceCurrency": "ETB",
               "availability": "https://schema.org/InStock",
+              "itemCondition": "https://schema.org/NewCondition",
               "seller": { "@id": orgId }
             }
           };
